@@ -20,3 +20,11 @@ packages = ["binding_constraint"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.setuptools.package-data]
+binding_constraint = ["*.md"]
+
+[tool.setuptools.data-files]
+"share/binding-constraint/plans" = ["plans/tsmc-arizona.json"]
+"share/binding-constraint/data/fixture_weights" = ["data/fixture_weights/tsmc-arizona.json"]
+"share/binding-constraint/reports" = ["reports/2026-06-tsmc-arizona.jsonl"]

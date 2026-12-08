@@ -46,6 +46,8 @@ def test_cli_validate_passes() -> None:
 def test_cli_show_reads_committed_report(capsys) -> None:
     assert main(["show"]) == 0
     out = capsys.readouterr().out
+    assert "Fab 2 moved from construction to tool installation" in out
+    assert "Q3 2027" in out and "Historical three-fab diagnostic" in out
     assert "binding-constraint diagnostic" in out
     assert "skilled-trades labor" in out
     assert "most likely bound by" in out

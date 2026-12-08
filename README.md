@@ -1,6 +1,6 @@
 # binding-constraint
 
-TSMC is putting $65B into a fab in Phoenix and means to finish by 2030. Five things can stop it. binding-constraint says it's the welders — skilled-trades labor, 33%, about eighteen months of slip — and ranks the other four behind them.
+TSMC broke ground on its fifth Arizona fab on December 4. Its second fab was already installing tools, with volume production targeted for Q3 2027. The [December review](binding_constraint/tsmc-arizona-2026-12.md) puts those two milestones beside the June three-fab diagnostic. For Fab 2 the next evidence to look for is qualification and production.
 
 ## What it does
 
@@ -10,7 +10,7 @@ The report is the product. The engine exists to validate the evidence, normalize
 
 ## Try it
 
-`show` reads the committed report and prints the ranked distribution with a one-line verdict. No network, no keys, exits 0:
+`show` opens the December review and then the ranked June fixture. Pass `--report reports/2026-06-tsmc-arizona.jsonl` to reproduce the June view alone.
 
 ```text
 python -m binding_constraint show

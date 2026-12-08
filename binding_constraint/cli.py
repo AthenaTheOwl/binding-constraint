@@ -9,6 +9,7 @@ from .io import (
     DEFAULT_PLAN,
     DEFAULT_REPORT,
     DEFAULT_WEIGHTS,
+    SITE_REVIEW,
     load_json,
     read_jsonl,
     read_text,
@@ -41,7 +42,7 @@ def build_parser() -> argparse.ArgumentParser:
     show = subparsers.add_parser(
         "show", help="Print the committed report as a ranked, readable table."
     )
-    show.add_argument("--report", type=Path, default=DEFAULT_REPORT)
+    show.add_argument("--report", type=Path, help="open a specific scored report")
 
     sensitivity = subparsers.add_parser("sensitivity", help="Find the nearest change in a single factor weight that changes the leader.")
     sensitivity.add_argument("--plan", type=Path, default=DEFAULT_PLAN)
@@ -96,13 +97,17 @@ def run_diagnose(args: argparse.Namespace) -> int:
 
 
 def run_show(args: argparse.Namespace) -> int:
-    if not args.report.exists():
+    path = args.report or DEFAULT_REPORT
+    if not path.exists():
         raise ValidationError(
-            f"{args.report} not found; run `python -m binding_constraint diagnose` first"
+            f"{path} not found; run `python -m binding_constraint diagnose` first"
         )
-    records = read_jsonl(args.report)
+    records = read_jsonl(path)
     if not records:
-        raise ValidationError(f"{args.report} contains no report records")
+        raise ValidationError(f"{path} contains no report records")
+    if args.report is None:
+        print(SITE_REVIEW.read_text(encoding="utf-8").rstrip())
+        print("\nHistorical three-fab diagnostic")
     print(render_report(records))
     return 0
 

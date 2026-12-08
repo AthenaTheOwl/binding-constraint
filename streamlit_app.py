@@ -15,6 +15,7 @@ from pathlib import Path
 
 import streamlit as st
 
+from binding_constraint.io import SITE_REVIEW
 from binding_constraint.render import describe_sensitivity, factor_label
 
 REPO = Path(__file__).resolve().parent
@@ -50,6 +51,9 @@ st.caption(
     "or permit timeline. ranked, with sourced evidence."
 )
 
+st.markdown(SITE_REVIEW.read_text(encoding="utf-8"))
+st.divider()
+st.caption("Historical scenario · June 2026 three-fab diagnostic")
 records, month = load_records()
 if not records:
     st.warning("no report found under reports/*.jsonl")

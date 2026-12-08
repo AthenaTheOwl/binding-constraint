@@ -83,7 +83,7 @@ Boundaries for v0.1: no API keys, no live fetch, no private-source checks, no we
 
 ## Method update
 
-[October method update: A normalized ranking still needs a sensitivity test](docs/ranking-sensitivity.md).
+`python -m binding_constraint sensitivity` shows how much one input can move before the leading factor changes. In the Arizona fixture, labor leads water rights by 0.33 to 0.24. Reducing labor to 0.24 takes 27.27%. At equality the declared factor order puts water rights first. The live sliders run the same comparison, and `sensitivity --json` reports the boundary for each project. [Ranking sensitivity](docs/ranking-sensitivity.md).
 
 ## License
 

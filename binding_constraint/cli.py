@@ -16,8 +16,8 @@ from .io import (
     write_jsonl,
 )
 from .model import Plan, ValidationError, load_factor_scores
-from .render import render_report
-from .scoring import build_records
+from .render import describe_sensitivity, render_report
+from .scoring import build_records, rank_sensitivity
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -43,13 +43,37 @@ def build_parser() -> argparse.ArgumentParser:
     )
     show.add_argument("--report", type=Path, default=DEFAULT_REPORT)
 
+    sensitivity = subparsers.add_parser("sensitivity", help="Find the nearest change in a single factor weight that changes the leader.")
+    sensitivity.add_argument("--plan", type=Path, default=DEFAULT_PLAN)
+    sensitivity.add_argument("--weights", type=Path, default=DEFAULT_WEIGHTS)
+    sensitivity.add_argument("--json", action="store_true", help="Print the weights and exact tie rule per project.")
     return parser
 
 
-def _load_records(plan_path: Path, weights_path: Path, generated_on: str) -> list[dict]:
+def _load_inputs(plan_path: Path, weights_path: Path):
     plan = Plan.from_dict(load_json(plan_path), context=str(plan_path))
     scores = load_factor_scores(load_json(weights_path), plan=plan, context=str(weights_path))
+    return plan, scores
+
+
+def _load_records(plan_path: Path, weights_path: Path, generated_on: str) -> list[dict]:
+    plan, scores = _load_inputs(plan_path, weights_path)
     return build_records(plan, scores, generated_on=generated_on)
+
+
+def run_sensitivity(args: argparse.Namespace) -> int:
+    plan, scores = _load_inputs(args.plan, args.weights)
+    results = [
+        {"project_id": project.project_id, **rank_sensitivity([s for s in scores if s.project_id == project.project_id])}
+        for project in plan.projects
+    ]
+    if args.json:
+        print(json.dumps(results, indent=2))
+    else:
+        for result in results:
+            print(f"{result['project_id']} (other raw weights held fixed)")
+            print(describe_sensitivity(result))
+    return 0
 
 
 def run_validate(args: argparse.Namespace) -> int:
@@ -93,6 +117,8 @@ def main(argv: list[str] | None = None) -> int:
             return run_diagnose(args)
         if args.command == "show":
             return run_show(args)
+        if args.command == "sensitivity":
+            return run_sensitivity(args)
     # OSError covers a missing/unreadable path or a directory passed as a file;
     # JSONDecodeError and plain ValueError cover malformed or wrong-shaped input.
     # ValidationError is a ValueError, so a single ValueError arm keeps its message.

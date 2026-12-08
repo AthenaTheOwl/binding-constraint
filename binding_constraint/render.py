@@ -15,6 +15,24 @@ def factor_label(factor_id: str) -> str:
     return FACTOR_LABELS.get(factor_id, factor_id)
 
 
+def describe_sensitivity(result: dict) -> str:
+    leader, rival = factor_label(result["leader"]), factor_label(result["rival"])
+    lead_weight, rival_weight = result["leader_weight"], result["rival_weight"]
+    wins_tie = result["tie_winner"] == result["rival"]
+    if rival_weight == 0:
+        above = "to" if wins_tie else "above"
+        return (f"Only {leader} has positive weight. Raising {rival} from zero {above} {lead_weight} "
+                "changes the lead. Lowering the sole positive weight to zero leaves no ranking.")
+    if lead_weight == rival_weight:
+        return (f"{leader} and {rival} are tied at {lead_weight}. The factor-order rule puts {leader} first. "
+                f"Any decrease in its weight or increase in {rival} puts {rival} first.")
+    fraction = result["leader_reduction_to_tie_fraction"]
+    change = f"{fraction:.2%}" if fraction >= 0.0001 else "less than 0.01%"
+    return (f"{leader} leads {rival} on raw weight ({lead_weight} vs {rival_weight}). "
+            f"Lowering {leader} to {rival_weight} reaches the tie, a reduction of {change}. "
+            f"At equality, {factor_label(result['tie_winner'])} ranks first.")
+
+
 def _usd_short(value: int) -> str:
     if value >= 1_000_000_000:
         return f"${value / 1_000_000_000:.0f}B"

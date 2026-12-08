@@ -15,7 +15,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from binding_constraint.render import factor_label
+from binding_constraint.render import describe_sensitivity, factor_label
 
 REPO = Path(__file__).resolve().parent
 REPORTS = REPO / "reports"
@@ -144,7 +144,7 @@ try:
         Plan,
         Project,
     )
-    from binding_constraint.scoring import build_records
+    from binding_constraint.scoring import build_records, rank_sensitivity
 
     # pull each factor's committed weight, severity and evidence from the loaded
     # report so the sliders start where the published diagnostic landed.
@@ -238,10 +238,7 @@ try:
             f"({round(live_top['probability'] * 100)}%, ~{live_top['severity_months']} month slip). "
             f"distribution sums to {live_records[0]['probability_sum']} across {len(live_ranking)} factors."
         )
-        st.caption(
-            "raise transformer lead time or water rights above labor and watch the modal "
-            "constraint flip — the engine re-ranks and renormalizes live."
-        )
+        st.caption("Holding the other weights fixed. " + describe_sensitivity(rank_sensitivity(list(factor_scores))))
 except Exception as exc:  # pragma: no cover - defensive for cloud import differences
     st.info(f"interactive ranking needs the package importable ({exc}). the committed report above still renders.")
 

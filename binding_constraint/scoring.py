@@ -34,6 +34,24 @@ def _rank_scores(scores: list[FactorScore]) -> list[tuple[FactorScore, float]]:
     return [(score, float(probability)) for score, probability in zip(ranked, probabilities)]
 
 
+def rank_sensitivity(scores: list[FactorScore]) -> dict:
+    """First competing factor as one raw weight moves and the others stay fixed."""
+    ranked = _rank_scores(scores)
+    leader, rival = ranked[0][0], ranked[1][0]
+    tie_winner = min((leader.factor_id, rival.factor_id), key=FACTOR_IDS.index)
+    return {
+        "leader": leader.factor_id,
+        "leader_weight": leader.raw_weight,
+        "rival": rival.factor_id,
+        "rival_weight": rival.raw_weight,
+        "tie_winner": tie_winner,
+        # At a zero runner-up, reducing the leader to zero invalidates the distribution.
+        "leader_reduction_to_tie_fraction": (
+            (leader.raw_weight - rival.raw_weight) / leader.raw_weight if rival.raw_weight > 0 else None
+        ),
+    }
+
+
 # Float division leaves ~1e-16 of noise, so a share that is exactly on a
 # 4-decimal half (e.g. 0.0875 / 0.29375) can land just above or just below it
 # depending on how the weights were scaled. Snapping to 12 decimals first

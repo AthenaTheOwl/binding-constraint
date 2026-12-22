@@ -1,4 +1,4 @@
-# Tasks - 0002 Design
+# Tasks: 0002 Design
 
 - [x] Create a dependency-free Python package entry point.
 - [x] Add default TSMC Arizona plan fixture.

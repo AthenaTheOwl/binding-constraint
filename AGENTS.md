@@ -1,4 +1,4 @@
-# AGENTS.md — binding-constraint
+# AGENTS.md: binding-constraint
 
 Operating contract for AI agents (Claude, Codex, Cursor) working in this
 repo. Conventions match the AthenaTheOwl portfolio so an agent already
@@ -45,8 +45,8 @@ Planned local gates before pushing:
 - `pytest`
 - `voice_lint.py` on `reports/*.md`
 - `spec_check.py` against `specs/`
-- `validate_factor_scores.py` — every score has 3+ evidence items
-- `backtest_calibration.py` — diagnostic Brier score must beat naive
+- `validate_factor_scores.py`: every score has 3+ evidence items
+- `backtest_calibration.py`: diagnostic Brier score must beat naive
 
 ## Out of scope
 

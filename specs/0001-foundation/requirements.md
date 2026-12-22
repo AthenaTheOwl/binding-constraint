@@ -1,4 +1,4 @@
-# Requirements — 0001 Foundation
+# Requirements: 0001 Foundation
 
 Numbered requirements for the v0 scaffold of binding-constraint. The
 R-BC-* prefix is the brand tag and will appear in every downstream

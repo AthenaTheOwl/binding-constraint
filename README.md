@@ -4,7 +4,7 @@ TSMC broke ground on its fifth Arizona fab on December 4. Its second fab was alr
 
 ## What it does
 
-A capex plan is a promise about physical inputs. Chips, transformers, water rights, tradespeople, permits. The press release names the dollar figure; it does not tell you which of those inputs runs out first. binding-constraint takes a published plan, scores five candidate constraints against checked-in public evidence, and names the one most likely to bind — the modal factor — while keeping the full distribution in the report body.
+A capex plan is a promise about physical inputs. Chips, transformers, water rights, tradespeople, permits. The press release names the dollar figure; it does not tell you which of those inputs runs out first. binding-constraint takes a published plan, scores five candidate constraints against checked-in public evidence, and names the one most likely to bind (the modal factor) while keeping the full distribution in the report body.
 
 The report is the product. The engine exists to validate the evidence, normalize curated fixture weights into a probability distribution, and write one sourced artifact you can read without touching the network. v0.1 ships a single checked-in case, TSMC Arizona, scored across the five factors. The model and the scorer are the point; the data is one fixture.
 
@@ -39,7 +39,7 @@ The factor at the top is the one to watch. Everything below it is a problem you 
 
 ## Live demo
 
-A read-only Streamlit page (`streamlit_app.py`) renders the same committed report: the ranked factor distribution, the severity, and the sourced evidence behind the modal constraint. It reads `reports/*.jsonl` directly — no network, no secrets.
+A read-only Streamlit page (`streamlit_app.py`) renders the same committed report: the ranked factor distribution, the severity, and the sourced evidence behind the modal constraint. It reads `reports/*.jsonl` directly: no network, no secrets.
 
 ```text
 python -m pip install -r requirements.txt
@@ -55,9 +55,9 @@ branch `main`, main file `streamlit_app.py`.
 
 binding-constraint is the constraint layer over the same buildout the rest of the cluster tracks:
 
-- [grid-silicon](https://github.com/AthenaTheOwl/grid-silicon) — scores how much of an announced datacenter load is real versus still living on a form.
-- [chip-supply-chain-map](https://github.com/AthenaTheOwl/chip-supply-chain-map) / [fab-risk-radar](https://github.com/AthenaTheOwl/fab-risk-radar) — the silicon side: where the chips actually come from, and what threatens the fabs that make them.
-- [interconnect-alpha](https://github.com/AthenaTheOwl/interconnect-alpha) — the survival model for whether a queued project ever reaches commercial operation.
+- [grid-silicon](https://github.com/AthenaTheOwl/grid-silicon): scores how much of an announced datacenter load is real versus still living on a form.
+- [chip-supply-chain-map](https://github.com/AthenaTheOwl/chip-supply-chain-map) / [fab-risk-radar](https://github.com/AthenaTheOwl/fab-risk-radar), the silicon side: where the chips actually come from, and what threatens the fabs that make them.
+- [interconnect-alpha](https://github.com/AthenaTheOwl/interconnect-alpha): the survival model for whether a queued project ever reaches commercial operation.
 
 ## Run it in full
 
@@ -79,7 +79,7 @@ reports/              2026-06-tsmc-arizona.jsonl — the one row v0.1 ships
 specs/  tests/  docs/
 ```
 
-Boundaries for v0.1: no API keys, no live fetch, no private-source checks, no web UI beyond the read-only Streamlit page. Future directories named by the foundation spec — `schemas/`, `templates/`, `eval/` (a backtest harness against 2018-2025 announced-vs-delivered) — are not built yet.
+Boundaries for v0.1: no API keys, no live fetch, no private-source checks, no web UI beyond the read-only Streamlit page. Future directories named by the foundation spec (`schemas/`, `templates/`, `eval/` (a backtest harness against 2018-2025 announced-vs-delivered)) are not built yet.
 
 ## Method update
 

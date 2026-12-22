@@ -1,4 +1,4 @@
-# Acceptance - 0002 Design
+# Acceptance: 0002 Design
 
 Run from the repo root:
 

@@ -1,9 +1,9 @@
-# Tasks — 0001 Foundation
+# Tasks: 0001 Foundation
 
 Checkbox tasks ordered for the first two to three PRs after the
 scaffold.
 
-## PR 1 — Schemas, taxonomy, report template
+## PR 1: Schemas, taxonomy, report template
 
 - [ ] Write `schemas/capex-plan.schema.json` per R-BC-001
 - [ ] Write `schemas/factor-score.schema.json` per R-BC-003
@@ -13,7 +13,7 @@ scaffold.
 - [ ] Add `scripts/validate_schemas.py` skeleton
 - [ ] Add `scripts/voice_lint.py` skeleton with empty banlist
 
-## PR 2 — First firm-plan ingest and hand-curated factor scores
+## PR 2: First firm-plan ingest and hand-curated factor scores
 
 - [ ] Write `plans/<firm>.yaml` for the chosen v0 firm-plan
 - [ ] Hand-curate factor scores for each project in
@@ -24,7 +24,7 @@ scaffold.
 - [ ] Run voice_lint on the report; fix any failures
 - [ ] Wire CLI entry: `python -m binding_constraint diagnose --plan ... --out ...`
 
-## PR 3 — Backtest skeleton and DEC ledger
+## PR 3: Backtest skeleton and DEC ledger
 
 - [ ] Write `eval/backtest.py` skeleton per design.md
 - [ ] Define the 2018-2025 announced-vs-delivered cohort in

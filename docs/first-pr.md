@@ -1,7 +1,7 @@
 # First PR
 
 The literal first PR after this scaffold. The goal is the schema set,
-the factor taxonomy, and the report template — no data, no rendering
+the factor taxonomy, and the report template, no data, no rendering
 yet. That comes in PR 2.
 
 ## Files this PR adds
